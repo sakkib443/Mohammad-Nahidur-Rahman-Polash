@@ -1,0 +1,478 @@
+[
+  {
+    "id": "l1",
+    "platform": "facebook",
+    "label": "Facebook",
+    "url": "https://www.facebook.com/share/1E9MXL4vZF/",
+    "featured": true
+  },
+  {
+    "id": "l2",
+    "platform": "youtube",
+    "label": "YouTube",
+    "url": "https://www.youtube.com/@mohammadnahidurrahman2269",
+    "featured": true
+  },
+  {
+    "id": "l3",
+    "platform": "instagram",
+    "label": "Instagram",
+    "url": "https://www.instagram.com/moha.mmadnahidurrahmanpolash",
+    "featured": true
+  },
+  {
+    "id": "l4",
+    "platform": "linkedin",
+    "label": "LinkedIn",
+    "url": "https://www.linkedin.com/in/mohammad-nahidur-rahman-polash-9790393b7",
+    "featured": true
+  },
+  {
+    "id": "l5",
+    "platform": "tiktok",
+    "label": "TikTok",
+    "url": "https://www.tiktok.com/@mohammadnahidurra03",
+    "featured": true
+  },
+  {
+    "id": "l6",
+    "platform": "x",
+    "label": "X (Twitter)",
+    "url": "https://x.com/polash92149",
+    "featured": true
+  },
+  {
+    "id": "l7",
+    "platform": "telegram",
+    "label": "Telegram",
+    "url": "https://t.me/MohammadNahidurRhamanPolash",
+    "featured": true
+  },
+  {
+    "id": "l8",
+    "platform": "threads",
+    "label": "Threads",
+    "url": "https://www.threads.com/@moham_madnahidurrahmanpolash",
+    "featured": false
+  },
+  {
+    "id": "l9",
+    "platform": "github",
+    "label": "GitHub",
+    "url": "https://github.com/MohammadNahidurRhamanPolash",
+    "featured": false
+  },
+  {
+    "id": "l10",
+    "platform": "reddit",
+    "label": "Reddit",
+    "url": "https://www.reddit.com/u/mohammadpolash1024",
+    "featured": false
+  },
+  {
+    "id": "l11",
+    "platform": "tumblr",
+    "label": "Tumblr",
+    "url": "https://www.tumblr.com/mohammadp",
+    "featured": false
+  },
+  {
+    "id": "l12",
+    "platform": "vimeo",
+    "label": "Vimeo",
+    "url": "https://vimeo.com/user255933032",
+    "featured": false
+  },
+  {
+    "id": "l13",
+    "platform": "snapchat",
+    "label": "Snapchat",
+    "url": "https://www.snapchat.com/add/mohammadnahidur",
+    "featured": false
+  },
+  {
+    "id": "l14",
+    "platform": "vk",
+    "label": "VK",
+    "url": "https://vk.ru/id1112130435",
+    "featured": false
+  },
+  {
+    "id": "l15",
+    "platform": "likee",
+    "label": "Likee",
+    "url": "https://l.likee.video/p/iWmSJD",
+    "featured": false
+  },
+  {
+    "id": "l16",
+    "platform": "blogger",
+    "label": "Blogspot",
+    "url": "https://mohammadnahidurrahmanpolash87.blogspot.com/2026/03/sheikh-mohammad-nahidur-rahman-polash.html",
+    "featured": false
+  },
+  {
+    "id": "l17",
+    "platform": "web",
+    "label": "Personal site",
+    "url": "https://www.mohammadnahidurrahmanpolash.xyz/",
+    "featured": true
+  },
+  {
+    "id": "l18",
+    "platform": "web",
+    "label": "Linkeei",
+    "url": "https://linkeei.com/MohammadNahidurRahmanPolash",
+    "featured": false
+  },
+  {
+    "id": "l19",
+    "platform": "google",
+    "label": "Google Profile",
+    "url": "https://share.google/pcB7OEcIOa8XSGnw6",
+    "featured": true
+  },
+  {
+    "id": "l20",
+    "platform": "google",
+    "label": "Google Business",
+    "url": "https://share.google/sBEoMXQT52wUc2cQv",
+    "featured": true
+  },
+  {
+    "id": "l21",
+    "platform": "aboutme",
+    "label": "about.me",
+    "url": "https://about.me/mohammadnahidurrhaman",
+    "featured": false
+  },
+  {
+    "id": "l22",
+    "platform": "deezer",
+    "label": "Deezer",
+    "url": "https://www.deezer.com/artist/159796762",
+    "featured": false
+  },
+  {
+    "id": "l23",
+    "platform": "wordpress",
+    "label": "WordPress",
+    "url": "https://nahidurrahmanpolasgmail.wordpress.com/2018/06/22/mohamed-nahidur-rahman-polash/",
+    "featured": false
+  },
+  {
+    "id": "l24",
+    "platform": "spacehey",
+    "label": "SpaceHey",
+    "url": "https://spacehey.com/mohammadnahidurrahmanpolash",
+    "featured": false
+  },
+  {
+    "id": "l25",
+    "platform": "band",
+    "label": "BAND",
+    "url": "https://www.band.us/band/101355061",
+    "featured": false
+  },
+  {
+    "id": "l26",
+    "platform": "gettr",
+    "label": "GETTR",
+    "url": "https://gettr.com/user/206954213329752064",
+    "featured": false
+  },
+  {
+    "id": "l27",
+    "platform": "androidapp",
+    "label": "Android App",
+    "url": "https://appsgeyser.io/18969428/mohammadnahidurrahmanpolash",
+    "featured": false
+  },
+  {
+    "id": "l28",
+    "platform": "blogger",
+    "label": "Blogger",
+    "url": "https://mohammadnahidurrahmanp38.blogspot.com/",
+    "featured": false
+  },
+  {
+    "id": "l29",
+    "platform": "barterhub",
+    "label": "BarterHub",
+    "url": "https://barterhub.in/profile/mohammad-nahidur-rahman-polash",
+    "featured": false
+  },
+  {
+    "id": "l30",
+    "platform": "hobbyswap",
+    "label": "HobbySwap",
+    "url": "https://web.hobbyswap.net/learning/bible/69831312ed7dc55295fbfc39/get-to-know-mohammad-nahidur-rahman-polash",
+    "featured": false
+  },
+  {
+    "id": "l31",
+    "platform": "pinterest",
+    "label": "Pinterest",
+    "url": "https://www.pinterest.com/mohammadnahidurrahman9300/",
+    "featured": false
+  },
+  {
+    "id": "l32",
+    "platform": "palsome",
+    "label": "Palsome",
+    "url": "https://palsome.com/en/news_feed/post/eyJpdiI6Ikh4Y0dOVGQ3MEluMlMvOHg1UkVRREE9PSIsInZhbHVlIjoic0dNMFR2dzFZeDN4QkNXekxzelNUZz09IiwibWFjIjoiNjFjZThkM2UzODRiNmJiNjFiMmMyNTA5ZDk0NzVlY2ZhODVkZjQ1ZGQ0YmJiMmFiYzM4N2U3ODhiM2QzZGQyNiIsInRhZyI6IiJ9",
+    "featured": false
+  },
+  {
+    "id": "l33",
+    "platform": "instagram",
+    "label": "Instagram (2)",
+    "url": "https://www.instagram.com/moham_madnahidurrahmanpolash",
+    "featured": false
+  },
+  {
+    "id": "l34",
+    "platform": "web",
+    "label": "Business Site",
+    "url": "https://sheikhmohammadnahidurrahmanpolas.com.free/",
+    "featured": false
+  },
+  {
+    "id": "l35",
+    "platform": "web",
+    "label": "Online+",
+    "url": "https://app.online.io/43NL/x2rfb7cr",
+    "featured": false
+  },
+  {
+    "id": "l36",
+    "platform": "quora",
+    "label": "Quora",
+    "url": "https://www.quora.com/profile/Mohammad-Nahidur-Rahman-Polash-1",
+    "featured": false
+  },
+  {
+    "id": "l37",
+    "platform": "pinterest",
+    "label": "Pinterest (2)",
+    "url": "https://www.pinterest.com/mohammadnahidurrahmanpolash20/",
+    "featured": false
+  },
+  {
+    "id": "l38",
+    "platform": "googlemaps",
+    "label": "Google Maps",
+    "url": "https://maps.app.goo.gl/XDxzdwujXJrhdoG19",
+    "featured": false
+  },
+  {
+    "id": "l39",
+    "platform": "wikigence",
+    "label": "Wikigence",
+    "url": "https://wikigence.org/wiki/Mohammad_Nahidur_Rahman_Polash",
+    "featured": false
+  },
+  {
+    "id": "l40",
+    "platform": "blogger",
+    "label": "Blogspot (2)",
+    "url": "https://mohammadnahidurrahmanpolashs.blogspot.com/2026/03/sheikh-mohammad-nahidur-rahman-polash.html",
+    "featured": false
+  },
+  {
+    "id": "l41",
+    "platform": "viptap",
+    "label": "VIPTap Card",
+    "url": "https://viptap.club/mdnahidur",
+    "featured": false
+  },
+  {
+    "id": "l42",
+    "platform": "youthkiawaaz",
+    "label": "Youth Ki Awaaz",
+    "url": "https://www.youthkiawaaz.com/author/mohammadnahidurrahmanpolash41gmail-com/",
+    "featured": false
+  },
+  {
+    "id": "l43",
+    "platform": "soundcloud",
+    "label": "SoundCloud",
+    "url": "https://soundcloud.com/mohammad-rahman-polash-497989260",
+    "featured": false
+  },
+  {
+    "id": "l44",
+    "platform": "everybodywiki",
+    "label": "EverybodyWiki",
+    "url": "https://en.everybodywiki.com/Mohammad_Nahidur_Rahman_Polash",
+    "featured": false
+  },
+  {
+    "id": "l45",
+    "platform": "wikilegends",
+    "label": "WikiLegends",
+    "url": "https://wikilegends.org/wiki/mohammad-nahidur-rahman-polash",
+    "featured": false
+  },
+  {
+    "id": "l46",
+    "platform": "youtube",
+    "label": "YouTube (2)",
+    "url": "https://www.youtube.com/@mohammadnahidurrahmanpolas-p2x",
+    "featured": false
+  },
+  {
+    "id": "l47",
+    "platform": "facebook",
+    "label": "Facebook Post",
+    "url": "https://www.facebook.com/61552268352601/posts/122110417454075611/",
+    "featured": false
+  },
+  {
+    "id": "l48",
+    "platform": "google",
+    "label": "Google Search",
+    "url": "https://www.google.com/search?q=mohammadnahidurrahmanpolash",
+    "featured": false
+  },
+  {
+    "id": "l49",
+    "platform": "googlebooks",
+    "label": "Google Books",
+    "url": "https://books.google.com/books/about/Mohammad_Nahidur_Rahman_Polash.html?id=Qv3TEQAAQBAJ",
+    "featured": false
+  },
+  {
+    "id": "l50",
+    "platform": "spotify",
+    "label": "Spotify",
+    "url": "https://open.spotify.com/user/31ejzgrkqywycfvjw6456obdn4um",
+    "featured": false
+  },
+  {
+    "id": "l51",
+    "platform": "spotify",
+    "label": "Spotify (2)",
+    "url": "https://open.spotify.com/user/31rzvhxb5l5atbuxarpvgyubwwzm",
+    "featured": false
+  },
+  {
+    "id": "l52",
+    "platform": "googlebooks",
+    "label": "Google Books (2)",
+    "url": "https://share.google/Keeq6eqzdEdUqFHAQ",
+    "featured": false
+  },
+  {
+    "id": "l53",
+    "platform": "google",
+    "label": "Google Profile (2)",
+    "url": "https://share.google/qn91mEsAt0t9FZCyh",
+    "featured": false
+  },
+  {
+    "id": "l54",
+    "platform": "blogger",
+    "label": "Blogger (2)",
+    "url": "https://nahidurrahmahpolash1993.blogspot.com/2026/03/mohammad-nahidur-rahman-polash.html",
+    "featured": false
+  },
+  {
+    "id": "l55",
+    "platform": "blogger",
+    "label": "Blogger (3)",
+    "url": "https://mohammadnahidurrahmanpolash9300.blogspot.com/",
+    "featured": false
+  },
+  {
+    "id": "l56",
+    "platform": "google",
+    "label": "Google Profile (3)",
+    "url": "https://share.google/c2PV2mceH0PEvyHpZ",
+    "featured": false
+  },
+  {
+    "id": "l57",
+    "platform": "facebook",
+    "label": "Facebook (2)",
+    "url": "https://www.facebook.com/share/1FFAbrgiCS/",
+    "featured": false
+  },
+  {
+    "id": "l58",
+    "platform": "x",
+    "label": "X (2)",
+    "url": "https://x.com/MohammaNahidur",
+    "featured": false
+  },
+  {
+    "id": "l59",
+    "platform": "bluesky",
+    "label": "Bluesky",
+    "url": "https://bsky.app/profile/mohammadnahidurra.bsky.social",
+    "featured": false
+  },
+  {
+    "id": "l60",
+    "platform": "vimeo",
+    "label": "Vimeo (2)",
+    "url": "https://vimeo.com/user261744793",
+    "featured": false
+  },
+  {
+    "id": "l61",
+    "platform": "dailymotion",
+    "label": "Dailymotion",
+    "url": "https://www.dailymotion.com/user/dm_6aaeb4b8c4e35",
+    "featured": false
+  },
+  {
+    "id": "l62",
+    "platform": "truthsocial",
+    "label": "Truth Social",
+    "url": "https://truthsocial.com/@MohammadNahidurRahmanPolashh",
+    "featured": false
+  },
+  {
+    "id": "l63",
+    "platform": "google",
+    "label": "Google Profile (4)",
+    "url": "https://share.google/2Sl2jNUr6HLzhKaNh",
+    "featured": false
+  },
+  {
+    "id": "l64",
+    "platform": "wnsocial",
+    "label": "WNSocial",
+    "url": "https://wnsocial.com/profile/502df9a6-e40b-431e-b25f-d7fc1393dcc9",
+    "featured": false
+  },
+  {
+    "id": "l65",
+    "platform": "tango",
+    "label": "Tango",
+    "url": "https://www.tango.me/mafiapenguin-265784?ref_id=YuXYWSqr",
+    "featured": false
+  },
+  {
+    "id": "l66",
+    "platform": "bing",
+    "label": "Bing Search",
+    "url": "https://www.bing.com/search?q=Mohammad+Nahidur+Rahman+Polash&FORM=HDRSC1&PC=SANSAAND&ssp=1&safesearch=moderate&setlang=en-gb&cc=xl",
+    "featured": false
+  },
+  {
+    "id": "l67",
+    "platform": "yahoo",
+    "label": "Yahoo Search",
+    "url": "https://search.yahoo.com/search?p=Mohammad+Nahidur+Rahman+Polash&fr=uh3_entertainment_web&fr2=p%3Aent%2Cm%3Asb&.tsrc=uh3_entertainment_web",
+    "featured": false
+  },
+  {
+    "id": "l68",
+    "platform": "yahoo",
+    "label": "Yahoo UK Search",
+    "url": "https://uk.search.yahoo.com/yhs/search?p=Mohammad+Nahidur+Rahman+Polash&hspart=aol&hsimp=yhs-aol_app_p",
+    "featured": false
+  }
+]
