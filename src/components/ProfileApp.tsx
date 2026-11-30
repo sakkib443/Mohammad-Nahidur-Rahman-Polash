@@ -276,6 +276,10 @@ export default function ProfileApp({
         )}
         <p className="mt-2 text-[11px] text-muted">
           © {new Date().getFullYear()} {profile.name}
+          {" · "}
+          <a href="/privacy" className="hover:underline">
+            Privacy Policy
+          </a>
         </p>
         {profile.location ? (
           <p className="mt-0.5 text-[11px] text-muted">{profile.location}</p>
