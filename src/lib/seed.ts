@@ -51,7 +51,7 @@ export const seedProfile: Profile = {
     { id: "a4", label: "Location", value: "Chattogram, Bangladesh" },
     { id: "a5", label: "Education", value: "Qatar University" },
     { id: "a6", label: "Languages", value: "Bengali, English" },
-    { id: "a7", label: "Website", value: "mohammadnahidurrahmanpolash.xyz" },
+    { id: "a7", label: "Website", value: "mohammadnahidurrahmanpolash.com" },
   ],
   email: "mohammadnahidurrahmanpolash20@gmail.com",
   phone: "+8801622542238",
@@ -69,7 +69,7 @@ export const seedProfile: Profile = {
   ],
   phones: ["+8801622542238", "+966502925991", "+966501672741", "+97450261901", "+97477296334"],
   location: "Chattogram, Bangladesh",
-  website: "https://www.mohammadnahidurrahmanpolash.xyz/",
+  website: "https://www.mohammadnahidurrahmanpolash.com/",
   seoKeywords: [
     "Mohammad Nahidur Rahman Polash",
     "Safety Officer Bangladesh",
@@ -113,7 +113,7 @@ export const seedLinks: LinkItem[] = [
   { id: "l14", platform: "vk", label: "VK", url: "https://vk.ru/id1112130435", featured: false },
   { id: "l15", platform: "likee", label: "Likee", url: "https://l.likee.video/p/iWmSJD", featured: false },
   { id: "l16", platform: "blogger", label: "Blogspot", url: "https://mohammadnahidurrahmanpolash87.blogspot.com/2026/03/sheikh-mohammad-nahidur-rahman-polash.html", featured: false },
-  { id: "l17", platform: "web", label: "Personal site", url: "https://www.mohammadnahidurrahmanpolash.xyz/", featured: true },
+  { id: "l17", platform: "web", label: "Personal site", url: "https://www.mohammadnahidurrahmanpolash.com/", featured: true },
   { id: "l18", platform: "web", label: "Linkeei", url: "https://linkeei.com/MohammadNahidurRahmanPolash", featured: false },
   // Google share links: l19 resolves to his knowledge panel (kgmid /g/11zbbk_ry_),
   // l20 to his Google Business listing in Chattogram.
