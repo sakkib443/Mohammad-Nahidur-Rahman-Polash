@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const EFFECTIVE_DATE = "1 December 2026";
+const EFFECTIVE_DATE = "4 December 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -33,15 +33,22 @@ export default async function PrivacyPage() {
         <p className="mt-1 text-[13px] text-muted">Effective {EFFECTIVE_DATE}</p>
 
         <p className="mt-5 text-[14px] leading-relaxed text-muted">
-          This policy explains what information is handled by the official website of {profile.name} and by
-          the official Android app (package <code>com.mohammadnahidurrahmanpolash.app</code>), together
+          This policy explains what information is handled by the website of {profile.name} and by
+          the Android app (package <code>com.mohammadnahidurrahmanpolash.app</code>), together
           called &ldquo;the service&rdquo;. The service has no user accounts, no advertising and no
           analytics or tracking tools.
         </p>
 
+        <Section title="The Android app">
+          <p>
+            The app collects no personal information. It has no forms, no sign-up and no sign-in, and its photos,
+            text and links are built in. It only stores your theme choice on your own device.
+          </p>
+        </Section>
+
         <Section title="Information you choose to send">
           <p>
-            If you use the contact form, we receive the <strong>name</strong>, <strong>email address</strong>{" "}
+            If you use the contact form on this website, we receive the <strong>name</strong>, <strong>email address</strong>{" "}
             and <strong>message</strong> you type, plus the time it was sent. We use this only to read and
             reply to your message. It is stored on our server, only the most recent 500 messages are kept,
             and it is never sold or shared with anyone. Sending a message is optional; everything else
@@ -88,7 +95,7 @@ export default async function PrivacyPage() {
         </Section>
 
         <Section title="Security">
-          <p>Information sent through the contact form travels over an encrypted (HTTPS) connection.</p>
+          <p>Information sent through the website&rsquo;s contact form travels over an encrypted (HTTPS) connection.</p>
         </Section>
 
         <Section title="Your choices and deletion">
