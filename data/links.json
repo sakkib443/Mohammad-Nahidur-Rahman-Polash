@@ -474,5 +474,19 @@
     "label": "Yahoo UK Search",
     "url": "https://uk.search.yahoo.com/yhs/search?p=Mohammad+Nahidur+Rahman+Polash&hspart=aol&hsimp=yhs-aol_app_p",
     "featured": false
+  },
+  {
+    "id": "l69",
+    "platform": "samsung",
+    "label": "Samsung Community",
+    "url": "https://share.google/fXm4ObZnm0Sl9fhjv",
+    "featured": false
+  },
+  {
+    "id": "l70",
+    "platform": "linkedin",
+    "label": "LinkedIn (2)",
+    "url": "https://www.linkedin.com/in/mohammad-nahidur-rahman-polash-7a9801452?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "featured": false
   }
 ]

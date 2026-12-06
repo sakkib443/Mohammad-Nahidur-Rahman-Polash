@@ -181,6 +181,10 @@ export const seedLinks: LinkItem[] = [
   { id: "l66", platform: "bing", label: "Bing Search", url: "https://www.bing.com/search?q=Mohammad+Nahidur+Rahman+Polash&FORM=HDRSC1&PC=SANSAAND&ssp=1&safesearch=moderate&setlang=en-gb&cc=xl", featured: false },
   { id: "l67", platform: "yahoo", label: "Yahoo Search", url: "https://search.yahoo.com/search?p=Mohammad+Nahidur+Rahman+Polash&fr=uh3_entertainment_web&fr2=p%3Aent%2Cm%3Asb&.tsrc=uh3_entertainment_web", featured: false },
   { id: "l68", platform: "yahoo", label: "Yahoo UK Search", url: "https://uk.search.yahoo.com/yhs/search?p=Mohammad+Nahidur+Rahman+Polash&hspart=aol&hsimp=yhs-aol_app_p", featured: false },
+  // share.google shortlink to a post on Samsung Community (Samsung Pay board), kept verbatim.
+  { id: "l69", platform: "samsung", label: "Samsung Community", url: "https://share.google/fXm4ObZnm0Sl9fhjv", featured: false },
+  // A second LinkedIn account (7a9801452); l4 is the other one (9790393b7). Kept verbatim.
+  { id: "l70", platform: "linkedin", label: "LinkedIn (2)", url: "https://www.linkedin.com/in/mohammad-nahidur-rahman-polash-7a9801452?utm_source=share_via&utm_content=profile&utm_medium=member_android", featured: false },
 ];
 
 export const seedVideos: VideoItem[] = [
