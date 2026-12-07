@@ -187,6 +187,13 @@ export const seedLinks: LinkItem[] = [
   { id: "l70", platform: "linkedin", label: "LinkedIn (2)", url: "https://www.linkedin.com/in/mohammad-nahidur-rahman-polash-7a9801452?utm_source=share_via&utm_content=profile&utm_medium=member_android", featured: false },
 ];
 
+/**
+ * The live server keeps `data/` across deploys, so a link added only to the repo
+ * never shows up there. List the id of every new link here as well: the server
+ * appends it to its own list once (see getLinks in store.ts).
+ */
+export const linkAdditions = ["l69", "l70"];
+
 export const seedVideos: VideoItem[] = [
   {
     id: "v1",

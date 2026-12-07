@@ -43,6 +43,7 @@ next-env.d.ts
 # should not end up in the repo. Content JSON (profile/links/news/…) is tracked.
 /data/messages.json
 /data/stats.json
+/data/links-added.json
 
 # leftovers from the atomic write in src/lib/store.ts
 /data/*.tmp

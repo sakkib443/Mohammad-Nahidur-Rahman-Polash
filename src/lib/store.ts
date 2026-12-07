@@ -15,6 +15,7 @@ import type {
 } from "./types";
 import { blobEnabled, readBlobJson, writeBlobJson } from "./blob";
 import {
+  linkAdditions,
   seedBooks,
   seedLinks,
   seedNews,
@@ -76,7 +77,38 @@ async function writeJson<T>(file: string, value: T): Promise<void> {
 export const getProfile = () => readJson<Profile>("profile.json", seedProfile);
 export const saveProfile = (p: Profile) => writeJson("profile.json", p);
 
-export const getLinks = () => readJson<LinkItem[]>("links.json", seedLinks);
+/**
+ * Appends links shipped with a new deploy to the server's own saved list. Each id
+ * is recorded once applied, so a link later deleted in /admin stays deleted.
+ */
+async function applyLinkAdditions(): Promise<void> {
+  // A failed Blob read falls back to the bundled copy; never write that back.
+  if (blobEnabled()) return;
+
+  const applied = await readJson<string[]>("links-added.json", []);
+  const pending = linkAdditions.filter((id) => !applied.includes(id));
+  if (pending.length === 0) return;
+
+  const current = await readJson<LinkItem[]>("links.json", seedLinks);
+  const missing = seedLinks.filter(
+    (l) =>
+      pending.includes(l.id) &&
+      !current.some((c) => c.id === l.id || c.url === l.url),
+  );
+  if (missing.length > 0) await writeJson("links.json", [...current, ...missing]);
+  await writeJson("links-added.json", [...applied, ...pending]);
+}
+
+/** Runs once per server process, shared by concurrent first requests. */
+let linkAdditionsRun: Promise<void> | null = null;
+
+export async function getLinks(): Promise<LinkItem[]> {
+  linkAdditionsRun ??= applyLinkAdditions().catch((err) => {
+    console.error("Could not add new links to data/links.json", err);
+  });
+  await linkAdditionsRun;
+  return readJson<LinkItem[]>("links.json", seedLinks);
+}
 export const saveLinks = (l: LinkItem[]) => writeJson("links.json", l);
 
 export const getVideos = () => readJson<VideoItem[]>("videos.json", seedVideos);
