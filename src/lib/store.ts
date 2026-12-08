@@ -15,6 +15,7 @@ import type {
 } from "./types";
 import { blobEnabled, readBlobJson, writeBlobJson } from "./blob";
 import {
+  emailAdditions,
   linkAdditions,
   seedBooks,
   seedLinks,
@@ -74,7 +75,38 @@ async function writeJson<T>(file: string, value: T): Promise<void> {
   await writeChain;
 }
 
-export const getProfile = () => readJson<Profile>("profile.json", seedProfile);
+/**
+ * Appends e-mail addresses shipped with a new deploy to the server's own saved
+ * profile. Each one is recorded once applied, so an address later removed in
+ * /admin stays removed.
+ */
+async function applyEmailAdditions(): Promise<void> {
+  // A failed Blob read falls back to the bundled copy; never write that back.
+  if (blobEnabled()) return;
+
+  const applied = await readJson<string[]>("emails-added.json", []);
+  const pending = emailAdditions.filter((e) => !applied.includes(e));
+  if (pending.length === 0) return;
+
+  const current = await readJson<Profile>("profile.json", seedProfile);
+  const have = current.emails ?? [];
+  const missing = pending.filter((e) => !have.includes(e));
+  if (missing.length > 0) {
+    await writeJson("profile.json", { ...current, emails: [...have, ...missing] });
+  }
+  await writeJson("emails-added.json", [...applied, ...pending]);
+}
+
+/** Runs once per server process, shared by concurrent first requests. */
+let emailAdditionsRun: Promise<void> | null = null;
+
+export async function getProfile(): Promise<Profile> {
+  emailAdditionsRun ??= applyEmailAdditions().catch((err) => {
+    console.error("Could not add new e-mail addresses to data/profile.json", err);
+  });
+  await emailAdditionsRun;
+  return readJson<Profile>("profile.json", seedProfile);
+}
 export const saveProfile = (p: Profile) => writeJson("profile.json", p);
 
 /**

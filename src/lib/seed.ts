@@ -66,6 +66,7 @@ export const seedProfile: Profile = {
     "mohammadnahidurrahmanpolashcom@outlook.com",
     "mohammadnahidurrahmanpolashcom@yahoo.com",
     "mohammadnahidurrahmanpolashcom@aol.com",
+    "mohammadnahidur@icloud.com",
   ],
   phones: ["+8801622542238", "+966502925991", "+966501672741", "+97450261901", "+97477296334"],
   location: "Chattogram, Bangladesh",
@@ -193,6 +194,9 @@ export const seedLinks: LinkItem[] = [
  * appends it to its own list once (see getLinks in store.ts).
  */
 export const linkAdditions = ["l69", "l70"];
+
+/** Same for e-mail addresses added to seedProfile after the first deploy. */
+export const emailAdditions = ["mohammadnahidur@icloud.com"];
 
 export const seedVideos: VideoItem[] = [
   {
