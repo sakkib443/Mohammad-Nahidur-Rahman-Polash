@@ -15,6 +15,7 @@ import type {
 } from "./types";
 import { blobEnabled, readBlobJson, writeBlobJson } from "./blob";
 import {
+  aboutAdditions,
   emailAdditions,
   linkAdditions,
   seedBooks,
@@ -76,60 +77,73 @@ async function writeJson<T>(file: string, value: T): Promise<void> {
 }
 
 /**
- * Appends e-mail addresses shipped with a new deploy to the server's own saved
- * profile. Each one is recorded once applied, so an address later removed in
- * /admin stays removed.
+ * The live server keeps `data/` across deploys, so content added to the seed
+ * never reaches it on its own. These helpers copy it over exactly once: every
+ * key applied is recorded in `marker`, so anything later removed in /admin
+ * stays removed instead of coming back on the next deploy.
  */
-async function applyEmailAdditions(): Promise<void> {
+async function applyOnce(
+  marker: string,
+  wanted: string[],
+  add: (pending: string[]) => Promise<void>,
+): Promise<void> {
   // A failed Blob read falls back to the bundled copy; never write that back.
   if (blobEnabled()) return;
 
-  const applied = await readJson<string[]>("emails-added.json", []);
-  const pending = emailAdditions.filter((e) => !applied.includes(e));
+  const applied = await readJson<string[]>(marker, []);
+  const pending = wanted.filter((key) => !applied.includes(key));
   if (pending.length === 0) return;
 
-  const current = await readJson<Profile>("profile.json", seedProfile);
-  const have = current.emails ?? [];
-  const missing = pending.filter((e) => !have.includes(e));
-  if (missing.length > 0) {
+  await add(pending);
+  await writeJson(marker, [...applied, ...pending]);
+}
+
+/** New e-mail addresses and About rows, both held in profile.json. */
+async function applyProfileAdditions(): Promise<void> {
+  await applyOnce("emails-added.json", emailAdditions, async (pending) => {
+    const current = await readJson<Profile>("profile.json", seedProfile);
+    const have = current.emails ?? [];
+    const missing = pending.filter((e) => !have.includes(e));
+    if (missing.length === 0) return;
     await writeJson("profile.json", { ...current, emails: [...have, ...missing] });
-  }
-  await writeJson("emails-added.json", [...applied, ...pending]);
+  });
+
+  await applyOnce("about-added.json", aboutAdditions, async (pending) => {
+    const current = await readJson<Profile>("profile.json", seedProfile);
+    const have = current.about ?? [];
+    const missing = (seedProfile.about ?? []).filter(
+      (row) =>
+        pending.includes(row.id) &&
+        !have.some((r) => r.id === row.id || r.label === row.label),
+    );
+    if (missing.length === 0) return;
+    await writeJson("profile.json", { ...current, about: [...have, ...missing] });
+  });
 }
 
 /** Runs once per server process, shared by concurrent first requests. */
-let emailAdditionsRun: Promise<void> | null = null;
+let profileAdditionsRun: Promise<void> | null = null;
 
 export async function getProfile(): Promise<Profile> {
-  emailAdditionsRun ??= applyEmailAdditions().catch((err) => {
-    console.error("Could not add new e-mail addresses to data/profile.json", err);
+  profileAdditionsRun ??= applyProfileAdditions().catch((err) => {
+    console.error("Could not add new profile details to data/profile.json", err);
   });
-  await emailAdditionsRun;
+  await profileAdditionsRun;
   return readJson<Profile>("profile.json", seedProfile);
 }
 export const saveProfile = (p: Profile) => writeJson("profile.json", p);
 
-/**
- * Appends links shipped with a new deploy to the server's own saved list. Each id
- * is recorded once applied, so a link later deleted in /admin stays deleted.
- */
-async function applyLinkAdditions(): Promise<void> {
-  // A failed Blob read falls back to the bundled copy; never write that back.
-  if (blobEnabled()) return;
-
-  const applied = await readJson<string[]>("links-added.json", []);
-  const pending = linkAdditions.filter((id) => !applied.includes(id));
-  if (pending.length === 0) return;
-
-  const current = await readJson<LinkItem[]>("links.json", seedLinks);
-  const missing = seedLinks.filter(
-    (l) =>
-      pending.includes(l.id) &&
-      !current.some((c) => c.id === l.id || c.url === l.url),
-  );
-  if (missing.length > 0) await writeJson("links.json", [...current, ...missing]);
-  await writeJson("links-added.json", [...applied, ...pending]);
-}
+const applyLinkAdditions = () =>
+  applyOnce("links-added.json", linkAdditions, async (pending) => {
+    const current = await readJson<LinkItem[]>("links.json", seedLinks);
+    const missing = seedLinks.filter(
+      (l) =>
+        pending.includes(l.id) &&
+        !current.some((c) => c.id === l.id || c.url === l.url),
+    );
+    if (missing.length === 0) return;
+    await writeJson("links.json", [...current, ...missing]);
+  });
 
 /** Runs once per server process, shared by concurrent first requests. */
 let linkAdditionsRun: Promise<void> | null = null;

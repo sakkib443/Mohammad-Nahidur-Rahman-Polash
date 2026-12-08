@@ -43,6 +43,13 @@ export const MailIcon = (props: IconProps) => (
   </svg>
 );
 
+/** iCloud-style cloud; used for the Apple ID tile. */
+export const AppleIdIcon = (props: IconProps) => (
+  <svg {...base(props)} fill="currentColor">
+    <path d="M7.1 19.4a4.6 4.6 0 0 1-.7-9.1 5.7 5.7 0 0 1 10.8-1.4 4.2 4.2 0 0 1-.5 10.5H7.1Z" />
+  </svg>
+);
+
 export const PhoneIcon = (props: IconProps) => (
   <svg {...base(props)} fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
     <path d="M4.6 5.4a2 2 0 0 1 2-2h2l1.6 4-2 1.2a11 11 0 0 0 5.2 5.2l1.2-2 4 1.6v2a2 2 0 0 1-2 2A13 13 0 0 1 4.6 5.4Z" />
@@ -400,6 +407,7 @@ export const platformIcons: Record<
   wnsocial: GlobeIcon,
   tango: GlobeIcon,
   samsung: GlobeIcon,
+  appleid: AppleIdIcon,
   bing: BingIcon,
   yahoo: YahooIcon,
   web: GlobeIcon,
@@ -452,6 +460,7 @@ export const platformColors: Record<string, string> = {
   wnsocial: "#2563EB",
   tango: "#FF5B2E",
   samsung: "#1428A0",
+  appleid: "#1D1D1F",
   bing: "#008373",
   yahoo: "#6001D2",
   web: "#1a73e8",

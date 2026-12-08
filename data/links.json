@@ -488,5 +488,12 @@
     "label": "LinkedIn (2)",
     "url": "https://www.linkedin.com/in/mohammad-nahidur-rahman-polash-7a9801452?utm_source=share_via&utm_content=profile&utm_medium=member_android",
     "featured": false
+  },
+  {
+    "id": "l71",
+    "platform": "appleid",
+    "label": "Apple ID",
+    "url": "mailto:mohammadnahidur@icloud.com",
+    "featured": false
   }
 ]

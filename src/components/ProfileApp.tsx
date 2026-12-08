@@ -254,6 +254,7 @@ export default function ProfileApp({
             <ContactInfo
               emails={profile.emails ?? (profile.email ? [profile.email] : [])}
               phones={profile.phones ?? (profile.phone ? [profile.phone] : [])}
+              about={about}
             />
             <ContactCard />
           </>

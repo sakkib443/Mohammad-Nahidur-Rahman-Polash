@@ -33,7 +33,10 @@ export default async function Home() {
       ? { "@type": "PostalAddress", addressLocality: profile.location }
       : undefined,
     knowsAbout: profile.seoKeywords.length ? profile.seoKeywords : undefined,
-    sameAs: links.filter((l) => l.url.trim()).map((l) => l.url),
+    // Web profiles only: a mailto: tile is not a "same as" page.
+    sameAs: links
+      .map((l) => l.url.trim())
+      .filter((u) => /^https?:\/\//i.test(u)),
     ...(books.length
       ? {
           author: books.map((b) => ({

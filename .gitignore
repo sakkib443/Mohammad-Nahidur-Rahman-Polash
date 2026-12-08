@@ -45,6 +45,7 @@ next-env.d.ts
 /data/stats.json
 /data/links-added.json
 /data/emails-added.json
+/data/about-added.json
 
 # leftovers from the atomic write in src/lib/store.ts
 /data/*.tmp

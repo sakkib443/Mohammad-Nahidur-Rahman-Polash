@@ -1,8 +1,11 @@
+import type { AboutRow } from "@/lib/types";
 import { MailIcon, PhoneIcon } from "./icons";
 
 type Row = {
   key: string;
   label: string;
+  /** Short name for the address, e.g. "Apple ID". */
+  tag?: string;
   href: string;
   icon: React.ReactNode;
 };
@@ -10,10 +13,17 @@ type Row = {
 export default function ContactInfo({
   emails,
   phones,
+  about = [],
 }: {
   emails: string[];
   phones: string[];
+  /** An About row whose value is one of these addresses names it here too. */
+  about?: AboutRow[];
 }) {
+  const tagFor = (value: string) =>
+    about.find((r) => r.value.trim().toLowerCase() === value.toLowerCase())
+      ?.label.trim() || undefined;
+
   const rows: Row[] = [
     ...emails
       .map((e) => e.trim())
@@ -21,6 +31,7 @@ export default function ContactInfo({
       .map((e) => ({
         key: `mail:${e}`,
         label: e,
+        tag: tagFor(e),
         href: `mailto:${e}`,
         icon: <MailIcon width={18} height={18} />,
       })),
@@ -30,6 +41,7 @@ export default function ContactInfo({
       .map((p) => ({
         key: `tel:${p}`,
         label: p,
+        tag: tagFor(p),
         href: `tel:${p.replace(/[^\d+]/g, "")}`,
         icon: <PhoneIcon width={18} height={18} />,
       })),
@@ -51,6 +63,11 @@ export default function ContactInfo({
                 {r.icon}
               </span>
               <span className="truncate font-medium text-brand">{r.label}</span>
+              {r.tag ? (
+                <span className="ml-auto shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-[10.5px] text-muted">
+                  {r.tag}
+                </span>
+              ) : null}
             </a>
           </li>
         ))}

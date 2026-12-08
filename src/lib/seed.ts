@@ -52,6 +52,7 @@ export const seedProfile: Profile = {
     { id: "a5", label: "Education", value: "Qatar University" },
     { id: "a6", label: "Languages", value: "Bengali, English" },
     { id: "a7", label: "Website", value: "mohammadnahidurrahmanpolash.com" },
+    { id: "a8", label: "Apple ID", value: "mohammadnahidur@icloud.com" },
   ],
   email: "mohammadnahidurrahmanpolash20@gmail.com",
   phone: "+8801622542238",
@@ -186,6 +187,9 @@ export const seedLinks: LinkItem[] = [
   { id: "l69", platform: "samsung", label: "Samsung Community", url: "https://share.google/fXm4ObZnm0Sl9fhjv", featured: false },
   // A second LinkedIn account (7a9801452); l4 is the other one (9790393b7). Kept verbatim.
   { id: "l70", platform: "linkedin", label: "LinkedIn (2)", url: "https://www.linkedin.com/in/mohammad-nahidur-rahman-polash-7a9801452?utm_source=share_via&utm_content=profile&utm_medium=member_android", featured: false },
+  // Opens a new mail to his Apple ID address; it is not a web profile, so the
+  // JSON-LD sameAs list in app/page.tsx skips anything that is not http(s).
+  { id: "l71", platform: "appleid", label: "Apple ID", url: "mailto:mohammadnahidur@icloud.com", featured: false },
 ];
 
 /**
@@ -193,10 +197,13 @@ export const seedLinks: LinkItem[] = [
  * never shows up there. List the id of every new link here as well: the server
  * appends it to its own list once (see getLinks in store.ts).
  */
-export const linkAdditions = ["l69", "l70"];
+export const linkAdditions = ["l69", "l70", "l71"];
 
 /** Same for e-mail addresses added to seedProfile after the first deploy. */
 export const emailAdditions = ["mohammadnahidur@icloud.com"];
+
+/** Same for rows added to seedProfile.about. */
+export const aboutAdditions = ["a8"];
 
 export const seedVideos: VideoItem[] = [
   {
