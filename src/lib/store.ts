@@ -2,6 +2,7 @@ import "server-only";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type {
+  AppItem,
   BookItem,
   Content,
   GalleryPhoto,
@@ -16,8 +17,10 @@ import type {
 import { blobEnabled, readBlobJson, writeBlobJson } from "./blob";
 import {
   aboutAdditions,
+  appAdditions,
   emailAdditions,
   linkAdditions,
+  seedApps,
   seedBooks,
   seedLinks,
   seedNews,
@@ -169,6 +172,30 @@ export const saveNews = (n: NewsItem[]) => writeJson("news.json", n);
 export const getBooks = () => readJson<BookItem[]>("books.json", seedBooks);
 export const saveBooks = (b: BookItem[]) => writeJson("books.json", b);
 
+const applyAppAdditions = () =>
+  applyOnce("apps-added.json", appAdditions, async (pending) => {
+    const current = await readJson<AppItem[]>("apps.json", seedApps);
+    const missing = seedApps.filter(
+      (a) =>
+        pending.includes(a.id) &&
+        !current.some((c) => c.id === a.id || c.slug === a.slug),
+    );
+    if (missing.length === 0) return;
+    await writeJson("apps.json", [...current, ...missing]);
+  });
+
+/** Runs once per server process, shared by concurrent first requests. */
+let appAdditionsRun: Promise<void> | null = null;
+
+export async function getApps(): Promise<AppItem[]> {
+  appAdditionsRun ??= applyAppAdditions().catch((err) => {
+    console.error("Could not add new apps to data/apps.json", err);
+  });
+  await appAdditionsRun;
+  return readJson<AppItem[]>("apps.json", seedApps);
+}
+export const saveApps = (a: AppItem[]) => writeJson("apps.json", a);
+
 export const getMessages = () => readJson<Message[]>("messages.json", []);
 export const saveMessages = (m: Message[]) => writeJson("messages.json", m);
 
@@ -254,7 +281,7 @@ export async function bumpViews(): Promise<Stats> {
 
 /** Everything the public page needs, in one read. */
 export async function getContent(): Promise<Content> {
-  const [profile, links, videos, reels, news, books, gallery] =
+  const [profile, links, videos, reels, news, books, apps, gallery] =
     await Promise.all([
       getProfile(),
       getLinks(),
@@ -262,6 +289,7 @@ export async function getContent(): Promise<Content> {
       getReels(),
       getNews(),
       getBooks(),
+      getApps(),
       getGallery(),
     ]);
   return {
@@ -271,6 +299,7 @@ export async function getContent(): Promise<Content> {
     reels,
     news,
     books,
+    apps: apps.filter((a) => !a.hidden),
     gallery: gallery.filter((g) => !g.hidden),
   };
 }

@@ -84,6 +84,33 @@ export type NewsItem = {
   excerpt: string;
 };
 
+export type AppItem = {
+  id: string;
+  /** URL segment: /apps/<slug>. Lower-case letters, digits and dashes. */
+  slug: string;
+  name: string;
+  /** One line under the name on the card. */
+  tagline: string;
+  description: string;
+  /** Square icon, 512x512 looks best. */
+  icon: string;
+  platform: string;
+  version: string;
+  /** Human-readable, e.g. "43 MB" — the file may live off this server. */
+  size: string;
+  /** ISO date (YYYY-MM-DD) of this release. */
+  updated: string;
+  requires: string;
+  packageName: string;
+  /** Path to the APK served from this site, e.g. /downloads/<name>.apk */
+  file: string;
+  /** Store page (Play, APKPure…), shown as a second button when set. */
+  storeUrl: string;
+  storeLabel: string;
+  screenshots: string[];
+  hidden: boolean;
+};
+
 export type GalleryPhoto = {
   id: string;
   src: string;
@@ -112,5 +139,6 @@ export type Content = {
   reels: ReelItem[];
   news: NewsItem[];
   books: BookItem[];
+  apps: AppItem[];
   gallery: GalleryPhoto[];
 };

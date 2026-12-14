@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AboutRow, Content, Fact } from "@/lib/types";
+import AppsSection from "./AppsSection";
 import { AboutCard, FactGrid, OverviewCard } from "./Cards";
 import BooksSection from "./BooksSection";
 import ContactCard from "./ContactCard";
@@ -19,8 +20,18 @@ import ThemeToggle from "./ThemeToggle";
 import VideoTab from "./VideoTab";
 import { EyeIcon, LockIcon, ShareIcon, VerifiedIcon } from "./icons";
 
-const TABS = ["Overview", "Images", "Videos", "Reels", "News"] as const;
+const TABS = [
+  "Overview",
+  "Images",
+  "Videos",
+  "Reels",
+  "News",
+  "Mobile Apps",
+] as const;
 type Tab = (typeof TABS)[number];
+
+/** "Mobile Apps" -> "mobile-apps", so every tab has a clean hash. */
+const tabHash = (t: Tab) => t.toLowerCase().replace(/\s+/g, "-");
 
 export default function ProfileApp({
   content,
@@ -34,7 +45,8 @@ export default function ProfileApp({
   bornLabel: string;
   bornYear: string;
 }) {
-  const { profile, links, videos, reels, news, books, gallery } = content;
+  const { profile, links, videos, reels, news, books, apps, gallery } =
+    content;
 
   const [tab, setTab] = useState<Tab>("Overview");
   const [hero, setHero] = useState<number | null>(null);
@@ -45,7 +57,9 @@ export default function ProfileApp({
   useEffect(() => {
     const fromHash = () => {
       const raw = decodeURIComponent(window.location.hash.replace("#", ""));
-      const match = TABS.find((t) => t.toLowerCase() === raw.toLowerCase());
+      const match = TABS.find(
+        (t) => tabHash(t) === raw.toLowerCase().replace(/\s+/g, "-"),
+      );
       if (match) setTab(match);
     };
     fromHash();
@@ -73,7 +87,7 @@ export default function ProfileApp({
 
   const selectTab = useCallback((next: Tab) => {
     setTab(next);
-    history.replaceState(null, "", `#${next.toLowerCase()}`);
+    history.replaceState(null, "", `#${tabHash(next)}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
@@ -266,6 +280,7 @@ export default function ProfileApp({
         )}
         {tab === "Reels" && <ReelsTab reels={reels} />}
         {tab === "News" && <NewsTab news={news} />}
+        {tab === "Mobile Apps" && <AppsSection apps={apps} />}
       </main>
 
       <footer className="mt-8 border-t border-line px-4 py-5 text-center">

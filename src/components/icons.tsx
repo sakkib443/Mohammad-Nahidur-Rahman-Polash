@@ -241,6 +241,19 @@ export const AppIcon = (props: IconProps) => (
   </svg>
 );
 
+export const DownloadIcon = (props: IconProps) => (
+  <svg {...base(props)} fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3.5v11m0 0 4-4m-4 4-4-4" />
+    <path d="M4.5 16.5v2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2" />
+  </svg>
+);
+
+export const AndroidIcon = (props: IconProps) => (
+  <svg {...base(props)} fill="currentColor">
+    <path d="M6.8 8.4h10.4a.8.8 0 0 1 .8.8v6.9a2 2 0 0 1-2 2h-.4v2.4a1.3 1.3 0 0 1-2.6 0v-2.4h-1.9v2.4a1.3 1.3 0 0 1-2.6 0v-2.4H8a2 2 0 0 1-2-2V9.2a.8.8 0 0 1 .8-.8ZM4.3 8.6a1.3 1.3 0 0 1 1.3 1.3v4.4a1.3 1.3 0 0 1-2.6 0V9.9a1.3 1.3 0 0 1 1.3-1.3Zm15.4 0A1.3 1.3 0 0 1 21 9.9v4.4a1.3 1.3 0 0 1-2.6 0V9.9a1.3 1.3 0 0 1 1.3-1.3ZM8.9 3.1l.9 1.6a6.4 6.4 0 0 1 4.4 0l.9-1.6a.35.35 0 1 1 .6.34l-.87 1.57A5.1 5.1 0 0 1 17.3 7.5H6.7a5.1 5.1 0 0 1 2.47-2.49L8.3 3.44a.35.35 0 1 1 .6-.34ZM9.4 5.9a.55.55 0 1 0 0 1.1.55.55 0 0 0 0-1.1Zm5.2 0a.55.55 0 1 0 0 1.1.55.55 0 0 0 0-1.1Z" />
+  </svg>
+);
+
 export const DeezerIcon = (props: IconProps) => (
   <svg {...base(props)} fill="currentColor">
     <rect x="14.5" y="5.6" width="6.5" height="2.7" rx="0.6" />

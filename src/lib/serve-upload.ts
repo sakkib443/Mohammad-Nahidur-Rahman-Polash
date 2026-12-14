@@ -20,13 +20,14 @@ const TYPES: Record<string, string> = {
   ".gif": "image/gif",
   ".mp4": "video/mp4",
   ".webm": "video/webm",
+  ".apk": "application/vnd.android.package-archive",
 };
 
 const SAFE_SEGMENT = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 export async function serveUpload(
   request: Request,
-  folder: "gallery" | "media",
+  folder: "gallery" | "media" | "apps",
   segments: string[],
 ): Promise<Response> {
   const notFound = () => new Response("Not found", { status: 404 });
@@ -48,12 +49,18 @@ export async function serveUpload(
     return notFound();
   }
 
+  const name = segments[segments.length - 1];
   const headers: Record<string, string> = {
     "Content-Type": type,
     "Accept-Ranges": "bytes",
     "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
     "X-Content-Type-Options": "nosniff",
   };
+
+  // An APK is only ever a download; naming it stops Chrome inventing one.
+  if (type === "application/vnd.android.package-archive") {
+    headers["Content-Disposition"] = `attachment; filename="${name}"`;
+  }
 
   // Videos need byte ranges for seeking (and Safari will not play without them).
   const range = request.headers.get("range");

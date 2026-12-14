@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
+  AppItem,
   BookItem,
   GalleryPhoto,
   LinkItem,
@@ -23,6 +24,7 @@ const SECTIONS = [
   "Reels",
   "News",
   "Books",
+  "Apps",
   "Gallery",
   "Inbox",
 ] as const;
@@ -35,6 +37,7 @@ type Loaded = {
   reels: ReelItem[];
   news: NewsItem[];
   books: BookItem[];
+  apps: AppItem[];
   gallery: GalleryPhoto[];
   messages: Message[];
 };
@@ -62,14 +65,24 @@ export default function AdminApp() {
   }, []);
 
   const loadAll = useCallback(async () => {
-    const [profile, links, videos, reels, news, books, gallery, messages] =
-      await Promise.all([
+    const [
+      profile,
+      links,
+      videos,
+      reels,
+      news,
+      books,
+      apps,
+      gallery,
+      messages,
+    ] = await Promise.all([
         getJson<Profile>("/api/profile"),
         getJson<LinkItem[]>("/api/links"),
         getJson<VideoItem[]>("/api/videos"),
         getJson<ReelItem[]>("/api/reels"),
         getJson<NewsItem[]>("/api/news"),
         getJson<BookItem[]>("/api/books"),
+        getJson<AppItem[]>("/api/apps"),
         getJson<GalleryPhoto[]>("/api/gallery"),
         getJson<Message[]>("/api/contact"),
       ]);
@@ -82,6 +95,7 @@ export default function AdminApp() {
       reels: reels ?? [],
       news: news ?? [],
       books: books ?? [],
+      apps: apps ?? [],
       gallery: gallery ?? [],
       messages: messages ?? [],
     });
@@ -284,6 +298,13 @@ export default function AdminApp() {
             books={data.books}
             onChange={(b) => set("books", b)}
             onSave={() => save("/api/books", data.books, "Books")}
+          />
+        )}
+        {section === "Apps" && (
+          <AppsEditor
+            apps={data.apps}
+            onChange={(a) => set("apps", a)}
+            onSave={() => save("/api/apps", data.apps, "Apps")}
           />
         )}
         {section === "Gallery" && (
@@ -815,6 +836,107 @@ function BooksEditor({
       ))}
       <Btn onClick={() => onChange([...books, { id: uid(), title: "", subtitle: "", year: "", publisher: "", url: "", cover: "", description: "" }])}>
         + Add book
+      </Btn>
+      <SaveBar onSave={onSave} />
+    </div>
+  );
+}
+
+/* ----------------------------------- Apps ---------------------------------- */
+
+function AppsEditor({
+  apps,
+  onChange,
+  onSave,
+}: {
+  apps: AppItem[];
+  onChange: (a: AppItem[]) => void;
+  onSave: () => void;
+}) {
+  const patch = (id: string, part: Partial<AppItem>) =>
+    onChange(apps.map((a) => (a.id === id ? { ...a, ...part } : a)));
+
+  return (
+    <div className="space-y-2">
+      <p className="text-[11.5px] leading-relaxed text-muted">
+        Mobile apps, shown under the &ldquo;Mobile Apps&rdquo; tab and each on its
+        own page at /apps/&lt;link name&gt;. The APK file itself goes in
+        public/apps/ on the server; write its download path below.
+      </p>
+      {apps.map((a, i) => (
+        <Row
+          key={a.id}
+          title={a.name || `App ${i + 1}`}
+          onRemove={() => onChange(apps.filter((x) => x.id !== a.id))}
+          onUp={i > 0 ? () => onChange(move(apps, i, i - 1)) : undefined}
+          onDown={i < apps.length - 1 ? () => onChange(move(apps, i, i + 1)) : undefined}
+        >
+          <Field label="App name" value={a.name} onChange={(v) => patch(a.id, { name: v })} />
+          <Field label="Link name (slug)" value={a.slug} onChange={(v) => patch(a.id, { slug: v })} placeholder="my-app" />
+          <Field label="One-line summary" multiline rows={2} value={a.tagline} onChange={(v) => patch(a.id, { tagline: v })} />
+          <Field label="Description" multiline rows={6} value={a.description} onChange={(v) => patch(a.id, { description: v })} placeholder="One paragraph per line" />
+          <Field label="Icon image" value={a.icon} onChange={(v) => patch(a.id, { icon: v })} placeholder="/app-assets/my-app.png" />
+          <Field label="Download path (APK)" value={a.file} onChange={(v) => patch(a.id, { file: v })} placeholder="/downloads/my-app-1.0.0.apk" />
+          <Field label="Version" value={a.version} onChange={(v) => patch(a.id, { version: v })} placeholder="1.0.0" />
+          <Field label="File size" value={a.size} onChange={(v) => patch(a.id, { size: v })} placeholder="43 MB" />
+          <Field label="Updated (YYYY-MM-DD)" value={a.updated} onChange={(v) => patch(a.id, { updated: v })} placeholder="2026-12-12" />
+          <Field label="Requires" value={a.requires} onChange={(v) => patch(a.id, { requires: v })} placeholder="Android 7.0 and up" />
+          <Field label="Platform" value={a.platform} onChange={(v) => patch(a.id, { platform: v })} placeholder="Android" />
+          <Field label="Package name" value={a.packageName} onChange={(v) => patch(a.id, { packageName: v })} />
+          <Field label="Store link (optional)" value={a.storeUrl} onChange={(v) => patch(a.id, { storeUrl: v })} placeholder="https://play.google.com/..." />
+          <Field label="Store button text" value={a.storeLabel} onChange={(v) => patch(a.id, { storeLabel: v })} placeholder="Get it on Google Play" />
+          <Field
+            label="Screenshots (one path per line)"
+            multiline
+            rows={4}
+            value={a.screenshots.join("\n")}
+            onChange={(v) =>
+              patch(a.id, {
+                screenshots: v
+                  .split("\n")
+                  .map((x) => x.trim())
+                  .filter(Boolean),
+              })
+            }
+            placeholder="/app-assets/shots/01.webp"
+          />
+          <label className="flex items-center gap-2 text-[12px] text-ink">
+            <input
+              type="checkbox"
+              checked={a.hidden}
+              onChange={(e) => patch(a.id, { hidden: e.target.checked })}
+            />
+            Hide this app from the website
+          </label>
+        </Row>
+      ))}
+      <Btn
+        onClick={() =>
+          onChange([
+            ...apps,
+            {
+              id: uid(),
+              slug: "",
+              name: "",
+              tagline: "",
+              description: "",
+              icon: "",
+              platform: "Android",
+              version: "",
+              size: "",
+              updated: "",
+              requires: "Android 7.0 and up",
+              packageName: "",
+              file: "",
+              storeUrl: "",
+              storeLabel: "",
+              screenshots: [],
+              hidden: false,
+            },
+          ])
+        }
+      >
+        + Add app
       </Btn>
       <SaveBar onSave={onSave} />
     </div>

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "app1",
+    "slug": "mohammad-nahidur-service",
+    "name": "Mohammad Nahidur Service",
+    "tagline": "Islamic wallpapers, Kalima and Surahs in Arabic",
+    "description": "The official Android app of Mohammad Nahidur Rahman Polash. It brings his photos, Islamic reading and updates together in one place, and everything is stored inside the app, so it keeps working without an internet connection.\n\nWallpapers — browse his photos as phone-shaped wallpapers, each with Arabic calligraphy such as Allah, SubhanAllah, Alhamdulillah, Allahu Akbar, Bismillah and MashaAllah. Tap one to see it full screen and swipe through the collection.\n\nKalima and Surahs — read the Kalima Tayyiba, Surah Al-Fatiha, Surah Al-Ikhlas and Ayat al-Kursi in clear Arabic script, using the Tanzil Quran Text (Uthmani).\n\nProfile, videos, reels and news — his background and work in occupational health and safety, the introduction video, short reels and the press coverage, all in one app.\n\nNo account, no forms, no advertising and no tracking. The app collects no personal information.",
+    "icon": "/app-assets/mohammad-nahidur-service.png",
+    "platform": "Android",
+    "version": "1.0.11",
+    "size": "43 MB",
+    "updated": "2026-12-12",
+    "requires": "Android 7.0 and up",
+    "packageName": "com.mohammadnahidurrahmanpolash.app",
+    "file": "/downloads/mohammad-nahidur-service-1.0.11.apk",
+    "storeUrl": "",
+    "storeLabel": "",
+    "screenshots": [
+      "/app-assets/shots/01.webp",
+      "/app-assets/shots/02.webp",
+      "/app-assets/shots/03.webp",
+      "/app-assets/shots/04.webp",
+      "/app-assets/shots/05.webp",
+      "/app-assets/shots/06.webp",
+      "/app-assets/shots/07.webp",
+      "/app-assets/shots/08.webp"
+    ],
+    "hidden": false
+  }
+]
