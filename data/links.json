@@ -495,5 +495,12 @@
     "label": "Apple ID",
     "url": "mailto:mohammadnahidur@icloud.com",
     "featured": false
+  },
+  {
+    "id": "l72",
+    "platform": "apkpure",
+    "label": "Android App on APKPure",
+    "url": "https://apkpure.com/mohammad-nahidur-service/com.mohammadnahidurrahmanpolash.app",
+    "featured": true
   }
 ]

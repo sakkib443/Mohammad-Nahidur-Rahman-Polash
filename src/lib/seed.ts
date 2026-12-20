@@ -191,6 +191,7 @@ export const seedLinks: LinkItem[] = [
   // Opens a new mail to his Apple ID address; it is not a web profile, so the
   // JSON-LD sameAs list in app/page.tsx skips anything that is not http(s).
   { id: "l71", platform: "appleid", label: "Apple ID", url: "mailto:mohammadnahidur@icloud.com", featured: false },
+  { id: "l72", platform: "apkpure", label: "Android App on APKPure", url: "https://apkpure.com/mohammad-nahidur-service/com.mohammadnahidurrahmanpolash.app", featured: true },
 ];
 
 /**
@@ -198,7 +199,7 @@ export const seedLinks: LinkItem[] = [
  * never shows up there. List the id of every new link here as well: the server
  * appends it to its own list once (see getLinks in store.ts).
  */
-export const linkAdditions = ["l69", "l70", "l71"];
+export const linkAdditions = ["l69", "l70", "l71", "l72"];
 
 /** Same for e-mail addresses added to seedProfile after the first deploy. */
 export const emailAdditions = ["mohammadnahidur@icloud.com"];
@@ -222,8 +223,9 @@ export const seedApps: AppItem[] = [
     requires: "Android 7.0 and up",
     packageName: "com.mohammadnahidurrahmanpolash.app",
     file: "/downloads/mohammad-nahidur-service-1.0.11.apk",
-    storeUrl: "",
-    storeLabel: "",
+    storeUrl:
+      "https://apkpure.com/mohammad-nahidur-service/com.mohammadnahidurrahmanpolash.app",
+    storeLabel: "Get it on APKPure",
     screenshots: [
       "/app-assets/shots/01.webp",
       "/app-assets/shots/02.webp",
@@ -240,6 +242,12 @@ export const seedApps: AppItem[] = [
 
 /** Same for apps added to seedApps after the first deploy. */
 export const appAdditions = ["app1"];
+
+/**
+ * Same for a store link added to an app that is already on the live server:
+ * the id is listed here, and the server copies storeUrl/storeLabel over once.
+ */
+export const appStoreAdditions = ["app1"];
 
 export const seedVideos: VideoItem[] = [
   {

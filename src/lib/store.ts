@@ -18,6 +18,7 @@ import { blobEnabled, readBlobJson, writeBlobJson } from "./blob";
 import {
   aboutAdditions,
   appAdditions,
+  appStoreAdditions,
   emailAdditions,
   linkAdditions,
   seedApps,
@@ -184,12 +185,41 @@ const applyAppAdditions = () =>
     await writeJson("apps.json", [...current, ...missing]);
   });
 
+/**
+ * A store page (Play, APKPure…) opened after the app already reached the live
+ * server. Only fills a link the admin has not set, and only once, so a link
+ * cleared in /admin stays cleared.
+ */
+const applyAppStoreAdditions = () =>
+  applyOnce("apps-store-added.json", appStoreAdditions, async (pending) => {
+    const current = await readJson<AppItem[]>("apps.json", seedApps);
+    let changed = false;
+
+    const next = current.map((app) => {
+      if (!pending.includes(app.id) || app.storeUrl.trim()) return app;
+      const seeded = seedApps.find((s) => s.id === app.id);
+      if (!seeded?.storeUrl) return app;
+      changed = true;
+      return {
+        ...app,
+        storeUrl: seeded.storeUrl,
+        storeLabel: seeded.storeLabel,
+      };
+    });
+
+    if (changed) await writeJson("apps.json", next);
+  });
+
 /** Runs once per server process, shared by concurrent first requests. */
 let appAdditionsRun: Promise<void> | null = null;
 
 export async function getApps(): Promise<AppItem[]> {
-  appAdditionsRun ??= applyAppAdditions().catch((err) => {
-    console.error("Could not add new apps to data/apps.json", err);
+  appAdditionsRun ??= (async () => {
+    // The app has to exist before a store link can be written onto it.
+    await applyAppAdditions();
+    await applyAppStoreAdditions();
+  })().catch((err) => {
+    console.error("Could not update data/apps.json", err);
   });
   await appAdditionsRun;
   return readJson<AppItem[]>("apps.json", seedApps);
