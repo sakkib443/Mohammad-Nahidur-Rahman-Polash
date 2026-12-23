@@ -6,7 +6,6 @@ import type { AboutRow, Content, Fact } from "@/lib/types";
 import AppsSection from "./AppsSection";
 import { AboutCard, FactGrid, OverviewCard } from "./Cards";
 import BooksSection from "./BooksSection";
-import ContactCard from "./ContactCard";
 import ContactInfo from "./ContactInfo";
 import FloatingActions from "./FloatingActions";
 import Gallery from "./Gallery";
@@ -18,7 +17,7 @@ import NewsTab from "./NewsTab";
 import ReelsTab from "./ReelsTab";
 import ThemeToggle from "./ThemeToggle";
 import VideoTab from "./VideoTab";
-import { EyeIcon, LockIcon, ShareIcon, VerifiedIcon } from "./icons";
+import { ShareIcon, VerifiedIcon } from "./icons";
 
 const TABS = [
   "Overview",
@@ -50,7 +49,6 @@ export default function ProfileApp({
 
   const [tab, setTab] = useState<Tab>("Overview");
   const [hero, setHero] = useState<number | null>(null);
-  const [views, setViews] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
 
   // Deep-linkable tabs: /#video survives a refresh and a shared URL.
@@ -65,24 +63,6 @@ export default function ProfileApp({
     fromHash();
     window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
-  }, []);
-
-  // One view per browser session.
-  useEffect(() => {
-    let cancelled = false;
-    const counted = sessionStorage.getItem("polash-counted") === "1";
-
-    fetch("/api/stats", { method: counted ? "GET" : "POST" })
-      .then((r) => r.json())
-      .then((j) => {
-        if (!cancelled && j?.ok) setViews(j.data.views);
-        if (!counted) sessionStorage.setItem("polash-counted", "1");
-      })
-      .catch(() => {});
-
-    return () => {
-      cancelled = true;
-    };
   }, []);
 
   const selectTab = useCallback((next: Tab) => {
@@ -206,16 +186,6 @@ export default function ProfileApp({
               <ShareIcon />
             </button>
             <ThemeToggle />
-            {/* Admin entrance. /admin is noindex and password-gated, so this
-                only saves the owner from typing the URL. */}
-            <Link
-              href="/admin"
-              aria-label="Admin panel"
-              title="Admin panel"
-              className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 active:scale-95"
-            >
-              <LockIcon width={17} height={17} />
-            </Link>
           </div>
         </div>
 
@@ -270,7 +240,6 @@ export default function ProfileApp({
               phones={profile.phones ?? (profile.phone ? [profile.phone] : [])}
               about={about}
             />
-            <ContactCard />
           </>
         )}
 
@@ -284,12 +253,6 @@ export default function ProfileApp({
       </main>
 
       <footer className="mt-8 border-t border-line px-4 py-5 text-center">
-        {views !== null && (
-          <p className="flex items-center justify-center gap-1.5 text-[11px] text-muted">
-            <EyeIcon width={14} height={14} />
-            {views.toLocaleString("en-US")} views
-          </p>
-        )}
         <p className="mt-2 text-[11px] text-muted">
           © {new Date().getFullYear()} {profile.name}
           {" · "}

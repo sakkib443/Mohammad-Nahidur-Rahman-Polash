@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { AppItem } from "@/lib/types";
 import { AndroidIcon, AppIcon, ChevronIcon, DownloadIcon } from "./icons";
 
@@ -18,7 +17,9 @@ export function AppCard({ app }: { app: AppItem }) {
   );
 
   return (
-    <Link
+    // A plain anchor, not next/link: a static export ships no RSC payload for
+    // a dynamic segment, so the router would fetch a 404 before falling back.
+    <a
       href={`/apps/${app.slug}`}
       className="kp-card block p-3 transition active:scale-[0.99] hover:border-brand/60"
     >
@@ -71,7 +72,7 @@ export function AppCard({ app }: { app: AppItem }) {
           Details <ChevronIcon width={13} height={13} />
         </span>
       </span>
-    </Link>
+    </a>
   );
 }
 

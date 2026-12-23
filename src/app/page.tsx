@@ -2,10 +2,11 @@ import ProfileApp from "@/components/ProfileApp";
 import { birthYear, calcAge, formatBirthDate } from "@/lib/derive";
 import { getContent } from "@/lib/store";
 
-// Content lives in editable JSON, so every request reads the latest version.
-export const dynamic = "force-dynamic";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ||
+  // Netlify sets URL to the site address at build time, so a plain deploy
+  // gets the right canonical links with nothing to configure.
+  process.env.URL ||
+  "http://localhost:3000";
 
 export default async function Home() {
   const content = await getContent();

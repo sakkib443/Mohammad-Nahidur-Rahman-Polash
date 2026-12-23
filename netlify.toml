@@ -1,0 +1,10 @@
+# Netlify build for the static copy of the site (the `netlify` branch).
+# `next build` with output: "export" writes a plain HTML/CSS/JS site into out/,
+# so this deploy runs no functions and needs no backend.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"

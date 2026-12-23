@@ -8,13 +8,20 @@ import {
   AndroidIcon,
   ChevronIcon,
   DownloadIcon,
-  LinkIcon,
   ShareIcon,
 } from "@/components/icons";
 
-export const dynamic = "force-dynamic";
+/** Every app gets its own page in the static export. */
+export async function generateStaticParams() {
+  const apps = await getApps();
+  return apps.filter((a) => !a.hidden && a.slug).map((a) => ({ slug: a.slug }));
+}
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ||
+  // Netlify sets URL to the site address at build time, so a plain deploy
+  // gets the right canonical links with nothing to configure.
+  process.env.URL ||
+  "http://localhost:3000";
 
 async function findApp(slug: string): Promise<AppItem | null> {
   const apps = await getApps();
@@ -167,26 +174,15 @@ export default async function AppPage({
         </div>
 
         <div className="mt-4 space-y-2">
-          {app.file ? (
-            <a
-              href={app.file}
-              download
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-[13.5px] font-semibold text-white transition active:scale-[0.99]"
-            >
-              <DownloadIcon width={18} height={18} />
-              Download APK{app.size ? ` · ${app.size}` : ""}
-            </a>
-          ) : null}
-
           {app.storeUrl ? (
             <a
               href={app.storeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-3 text-[13px] font-medium text-ink transition active:scale-[0.99]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-[13.5px] font-semibold text-white transition active:scale-[0.99]"
             >
-              <LinkIcon width={16} height={16} />
-              {app.storeLabel || "Get it from the store"}
+              <DownloadIcon width={18} height={18} />
+              Download{app.size ? ` · ${app.size}` : ""}
             </a>
           ) : null}
         </div>
@@ -244,17 +240,17 @@ export default async function AppPage({
         </div>
       </section>
 
-      {app.file ? (
+      {app.storeUrl ? (
         <section className="px-4 pt-6">
           <h2 className="pb-2 text-[13px] font-semibold text-ink">
             How to install
           </h2>
           <ol className="kp-card list-decimal space-y-1.5 p-3.5 pl-7 text-[12.5px] leading-relaxed text-muted">
-            <li>Tap the download button above and wait for the file.</li>
-            <li>Open it from your notifications or the Downloads folder.</li>
+            <li>Tap the download button above to open the store page.</li>
+            <li>Download the app from there and wait for the file.</li>
             <li>
-              If Android asks, allow installing apps from this source — the file
-              comes from this website, not from the Play Store.
+              Open it from your notifications or the Downloads folder. If Android
+              asks, allow installing apps from this source.
             </li>
             <li>Tap Install, then Open.</li>
           </ol>

@@ -4,8 +4,6 @@ import AppsSection from "@/components/AppsSection";
 import { ChevronIcon } from "@/components/icons";
 import { getApps, getProfile } from "@/lib/store";
 
-export const dynamic = "force-dynamic";
-
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile();
   return {

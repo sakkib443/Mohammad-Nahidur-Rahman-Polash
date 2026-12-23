@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getProfile } from "@/lib/store";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const p = await getProfile();
