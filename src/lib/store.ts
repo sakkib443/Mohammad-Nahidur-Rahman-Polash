@@ -19,6 +19,7 @@ import {
   aboutAdditions,
   appAdditions,
   appStoreAdditions,
+  bookStoreAdditions,
   emailAdditions,
   linkAdditions,
   seedApps,
@@ -170,7 +171,40 @@ export const saveReels = (r: ReelItem[]) => writeJson("reels.json", r);
 export const getNews = () => readJson<NewsItem[]>("news.json", seedNews);
 export const saveNews = (n: NewsItem[]) => writeJson("news.json", n);
 
-export const getBooks = () => readJson<BookItem[]>("books.json", seedBooks);
+/**
+ * A store page opened for a book that already reached the live server. Only
+ * fills a link the admin has not set, and only once.
+ */
+const applyBookStoreAdditions = () =>
+  applyOnce("books-store-added.json", bookStoreAdditions, async (pending) => {
+    const current = await readJson<BookItem[]>("books.json", seedBooks);
+    let changed = false;
+
+    const next = current.map((book) => {
+      if (!pending.includes(book.id) || (book.storeUrl ?? "").trim()) return book;
+      const seeded = seedBooks.find((s) => s.id === book.id);
+      if (!seeded?.storeUrl) return book;
+      changed = true;
+      return {
+        ...book,
+        storeUrl: seeded.storeUrl,
+        storeLabel: seeded.storeLabel,
+      };
+    });
+
+    if (changed) await writeJson("books.json", next);
+  });
+
+/** Runs once per server process, shared by concurrent first requests. */
+let bookAdditionsRun: Promise<void> | null = null;
+
+export async function getBooks(): Promise<BookItem[]> {
+  bookAdditionsRun ??= applyBookStoreAdditions().catch((err) => {
+    console.error("Could not update data/books.json", err);
+  });
+  await bookAdditionsRun;
+  return readJson<BookItem[]>("books.json", seedBooks);
+}
 export const saveBooks = (b: BookItem[]) => writeJson("books.json", b);
 
 const applyAppAdditions = () =>

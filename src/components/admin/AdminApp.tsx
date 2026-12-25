@@ -830,11 +830,13 @@ function BooksEditor({
           <Field label="Year" value={b.year} onChange={(v) => patch(b.id, { year: v })} placeholder="2026" />
           <Field label="Publisher" value={b.publisher} onChange={(v) => patch(b.id, { publisher: v })} placeholder="Google Books" />
           <Field label="URL" value={b.url} onChange={(v) => patch(b.id, { url: v })} />
+          <Field label="Store link (optional)" value={b.storeUrl} onChange={(v) => patch(b.id, { storeUrl: v })} placeholder="https://play.google.com/store/books/..." />
+          <Field label="Store button text" value={b.storeLabel} onChange={(v) => patch(b.id, { storeLabel: v })} placeholder="Get it on Google Play" />
           <Field label="Cover image" value={b.cover} onChange={(v) => patch(b.id, { cover: v })} placeholder="/gallery/photo-47.jpg" />
           <Field label="Description" multiline rows={3} value={b.description} onChange={(v) => patch(b.id, { description: v })} />
         </Row>
       ))}
-      <Btn onClick={() => onChange([...books, { id: uid(), title: "", subtitle: "", year: "", publisher: "", url: "", cover: "", description: "" }])}>
+      <Btn onClick={() => onChange([...books, { id: uid(), title: "", subtitle: "", year: "", publisher: "", url: "", storeUrl: "", storeLabel: "", cover: "", description: "" }])}>
         + Add book
       </Btn>
       <SaveBar onSave={onSave} />

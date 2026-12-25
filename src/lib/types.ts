@@ -70,6 +70,9 @@ export type BookItem = {
   year: string;
   publisher: string;
   url: string;
+  /** Store page (Google Play Books…), shown as a second link when set. */
+  storeUrl: string;
+  storeLabel: string;
   cover: string;
   description: string;
 };

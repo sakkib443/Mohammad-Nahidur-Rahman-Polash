@@ -62,3 +62,4 @@ data/admin.json
 .env
 .env.*
 !.env.example
+/data/books-store-added.json

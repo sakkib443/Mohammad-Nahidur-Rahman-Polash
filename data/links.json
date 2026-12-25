@@ -502,5 +502,26 @@
     "label": "Android App on APKPure",
     "url": "https://apkpure.com/mohammad-nahidur-service/com.mohammadnahidurrahmanpolash.app",
     "featured": true
+  },
+  {
+    "id": "l73",
+    "platform": "googleplaybooks",
+    "label": "Book on Google Play",
+    "url": "https://play.google.com/store/books/details/When_the_Fireflies_Remembered_Our_Names?id=tOf0EQAAQBAJ&hl=es",
+    "featured": true
+  },
+  {
+    "id": "l74",
+    "platform": "blogger",
+    "label": "Blogspot (3)",
+    "url": "https://mohammadnahidurrahmanpolashpp.blogspot.com",
+    "featured": false
+  },
+  {
+    "id": "l75",
+    "platform": "web",
+    "label": "Personal site (2)",
+    "url": "https://mohammadnahidurrahmanpolash.online",
+    "featured": false
   }
 ]

@@ -16,6 +16,8 @@ const { GET, PUT } = createResource<BookItem[]>({
       year: str(b.year),
       publisher: str(b.publisher),
       url: str(b.url),
+      storeUrl: str(b.storeUrl),
+      storeLabel: str(b.storeLabel),
       cover: str(b.cover),
       description: str(b.description),
     }));

@@ -13,6 +13,10 @@ import type {
  * after which the admin panel (or the JSON files themselves) is the source of truth.
  */
 
+/** Google Play Books listing — where the book is sold. */
+const BOOK_STORE_URL =
+  "https://play.google.com/store/books/details/When_the_Fireflies_Remembered_Our_Names?id=tOf0EQAAQBAJ&hl=es";
+
 /** Google Books listing — the destination for both the news card and the book entry. */
 const BOOK_URL =
   "https://books.google.com.bd/books/about/When_the_Fireflies_Remembered_Our_Names.html?id=tOf0EQAAQBAJ&redir_esc=y";
@@ -93,6 +97,8 @@ export const seedBooks: BookItem[] = [
     year: "2026",
     publisher: "Skillworldhub",
     url: BOOK_URL,
+    storeUrl: BOOK_STORE_URL,
+    storeLabel: "Get it on Google Play",
     cover: "",
     description:
       "A heartfelt novel about the unbreakable bond between a father and his daughter — a journey through love, loss, hope and the quiet moments that define a lifetime.",
@@ -192,6 +198,9 @@ export const seedLinks: LinkItem[] = [
   // JSON-LD sameAs list in app/page.tsx skips anything that is not http(s).
   { id: "l71", platform: "appleid", label: "Apple ID", url: "mailto:mohammadnahidur@icloud.com", featured: false },
   { id: "l72", platform: "apkpure", label: "Android App on APKPure", url: "https://apkpure.com/mohammad-nahidur-service/com.mohammadnahidurrahmanpolash.app", featured: true },
+  { id: "l73", platform: "googleplaybooks", label: "Book on Google Play", url: BOOK_STORE_URL, featured: true },
+  { id: "l74", platform: "blogger", label: "Blogspot (3)", url: "https://mohammadnahidurrahmanpolashpp.blogspot.com", featured: false },
+  { id: "l75", platform: "web", label: "Personal site (2)", url: "https://mohammadnahidurrahmanpolash.online", featured: false },
 ];
 
 /**
@@ -199,7 +208,7 @@ export const seedLinks: LinkItem[] = [
  * never shows up there. List the id of every new link here as well: the server
  * appends it to its own list once (see getLinks in store.ts).
  */
-export const linkAdditions = ["l69", "l70", "l71", "l72"];
+export const linkAdditions = ["l69", "l70", "l71", "l72", "l73", "l74", "l75"];
 
 /** Same for e-mail addresses added to seedProfile after the first deploy. */
 export const emailAdditions = ["mohammadnahidur@icloud.com"];
@@ -248,6 +257,9 @@ export const appAdditions = ["app1"];
  * the id is listed here, and the server copies storeUrl/storeLabel over once.
  */
 export const appStoreAdditions = ["app1"];
+
+/** Same for a store link added to a book that is already on the live server. */
+export const bookStoreAdditions = ["b1"];
 
 export const seedVideos: VideoItem[] = [
   {
