@@ -201,6 +201,9 @@ export const seedLinks: LinkItem[] = [
   { id: "l73", platform: "googleplaybooks", label: "Book on Google Play", url: BOOK_STORE_URL, featured: true },
   { id: "l74", platform: "blogger", label: "Blogspot (3)", url: "https://mohammadnahidurrahmanpolashpp.blogspot.com", featured: false },
   { id: "l75", platform: "web", label: "Personal site (2)", url: "https://mohammadnahidurrahmanpolash.online", featured: false },
+  { id: "l76", platform: "blogger", label: "Blogspot (4)", url: "https://mohammadnahidurrahmanpolashcom.blogspot.com/2026/12/sheikh-mohammad-nahidur-rahman-polash.html", featured: false },
+  { id: "l77", platform: "web", label: "Lovable site", url: "https://mohammadnahidurrahmanpolash.lovable.app/", featured: false },
+  { id: "l78", platform: "youtube", label: "YouTube (3)", url: "https://youtube.com/@mohammadnahidurrahmanpolas-h4o?si=GnBSk3NnTr8xLGkU", featured: false },
 ];
 
 /**
@@ -208,7 +211,7 @@ export const seedLinks: LinkItem[] = [
  * never shows up there. List the id of every new link here as well: the server
  * appends it to its own list once (see getLinks in store.ts).
  */
-export const linkAdditions = ["l69", "l70", "l71", "l72", "l73", "l74", "l75"];
+export const linkAdditions = ["l69", "l70", "l71", "l72", "l73", "l74", "l75", "l76", "l77", "l78"];
 
 /** Same for e-mail addresses added to seedProfile after the first deploy. */
 export const emailAdditions = ["mohammadnahidur@icloud.com"];

@@ -523,5 +523,26 @@
     "label": "Personal site (2)",
     "url": "https://mohammadnahidurrahmanpolash.online",
     "featured": false
+  },
+  {
+    "id": "l76",
+    "platform": "blogger",
+    "label": "Blogspot (4)",
+    "url": "https://mohammadnahidurrahmanpolashcom.blogspot.com/2026/12/sheikh-mohammad-nahidur-rahman-polash.html",
+    "featured": false
+  },
+  {
+    "id": "l77",
+    "platform": "web",
+    "label": "Lovable site",
+    "url": "https://mohammadnahidurrahmanpolash.lovable.app/",
+    "featured": false
+  },
+  {
+    "id": "l78",
+    "platform": "youtube",
+    "label": "YouTube (3)",
+    "url": "https://youtube.com/@mohammadnahidurrahmanpolas-h4o?si=GnBSk3NnTr8xLGkU",
+    "featured": false
   }
 ]
