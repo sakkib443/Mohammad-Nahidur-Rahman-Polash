@@ -19,6 +19,7 @@ import {
   aboutAdditions,
   appAdditions,
   appStoreAdditions,
+  bookStoreAdditions,
   emailAdditions,
   linkAdditions,
   seedApps,
@@ -32,6 +33,12 @@ import {
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const GALLERY_DIR = path.join(process.cwd(), "public", "gallery");
+/**
+ * Photos shipped with the build. On the server a Docker volume is mounted over
+ * public/gallery, which hides anything the image puts there, so photos added
+ * through the repo live here instead and are read from both folders.
+ */
+const GALLERY_SEED_DIR = path.join(process.cwd(), "public", "gallery-seed");
 const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif"]);
 
 /** Serialises writes so two concurrent admin saves can't interleave. */
@@ -170,7 +177,40 @@ export const saveReels = (r: ReelItem[]) => writeJson("reels.json", r);
 export const getNews = () => readJson<NewsItem[]>("news.json", seedNews);
 export const saveNews = (n: NewsItem[]) => writeJson("news.json", n);
 
-export const getBooks = () => readJson<BookItem[]>("books.json", seedBooks);
+/**
+ * A store page opened for a book that already reached the live server. Only
+ * fills a link the admin has not set, and only once.
+ */
+const applyBookStoreAdditions = () =>
+  applyOnce("books-store-added.json", bookStoreAdditions, async (pending) => {
+    const current = await readJson<BookItem[]>("books.json", seedBooks);
+    let changed = false;
+
+    const next = current.map((book) => {
+      if (!pending.includes(book.id) || (book.storeUrl ?? "").trim()) return book;
+      const seeded = seedBooks.find((s) => s.id === book.id);
+      if (!seeded?.storeUrl) return book;
+      changed = true;
+      return {
+        ...book,
+        storeUrl: seeded.storeUrl,
+        storeLabel: seeded.storeLabel,
+      };
+    });
+
+    if (changed) await writeJson("books.json", next);
+  });
+
+/** Runs once per server process, shared by concurrent first requests. */
+let bookAdditionsRun: Promise<void> | null = null;
+
+export async function getBooks(): Promise<BookItem[]> {
+  bookAdditionsRun ??= applyBookStoreAdditions().catch((err) => {
+    console.error("Could not update data/books.json", err);
+  });
+  await bookAdditionsRun;
+  return readJson<BookItem[]>("books.json", seedBooks);
+}
 export const saveBooks = (b: BookItem[]) => writeJson("books.json", b);
 
 const applyAppAdditions = () =>
@@ -243,27 +283,42 @@ export async function getGallery(): Promise<GalleryPhoto[]> {
 
   // Locally the folder still drives things: drop a photo into public/gallery
   // and it shows up without touching the admin panel.
-  let files: string[] = [];
-  try {
-    files = await fs.readdir(GALLERY_DIR);
-  } catch {
-    files = [];
-  }
+  const read = async (dir: string) => {
+    try {
+      return await fs.readdir(dir);
+    } catch {
+      return [] as string[];
+    }
+  };
+
+  const [uploaded, seeded] = await Promise.all([
+    read(GALLERY_DIR),
+    read(GALLERY_SEED_DIR),
+  ]);
 
   const known = new Set(meta.map((m) => m.src));
-  const extras = files
-    .filter((f) => IMAGE_EXT.has(path.extname(f).toLowerCase()))
-    .map<GalleryPhoto>((f) => ({
-      id: f.replace(/\.[^.]+$/, ""),
-      src: `/gallery/${f}`,
-      caption: "",
-      hidden: false,
-    }))
-    .filter((p) => !known.has(p.src))
-    .sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
+  const collect = (files: string[], urlDir: string) =>
+    files
+      .filter((f) => IMAGE_EXT.has(path.extname(f).toLowerCase()))
+      .map<GalleryPhoto>((f) => ({
+        id: f.replace(/\.[^.]+$/, ""),
+        src: `${urlDir}/${f}`,
+        caption: "",
+        hidden: false,
+      }))
+      .filter((p) => !known.has(p.src));
 
-  // Anything the admin has ordered keeps its place; new files land at the end.
-  return [...meta, ...extras];
+  const extras = [
+    ...collect(uploaded, "/gallery"),
+    ...collect(seeded, "/gallery-seed"),
+  ].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
+
+  // The newest batch leads. Photos under /gallery-seed were added after the
+  // original set, so they move to the front while everything keeps the order
+  // it had within its own group.
+  const all = [...meta, ...extras];
+  const isNew = (p: GalleryPhoto) => p.src.startsWith("/gallery-seed/");
+  return [...all.filter(isNew), ...all.filter((p) => !isNew(p))];
 }
 
 /** Appends freshly uploaded images, skipping any already listed. */
