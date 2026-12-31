@@ -313,8 +313,12 @@ export async function getGallery(): Promise<GalleryPhoto[]> {
     ...collect(seeded, "/gallery-seed"),
   ].sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
 
-  // Anything the admin has ordered keeps its place; new files land at the end.
-  return [...meta, ...extras];
+  // The newest batch leads. Photos under /gallery-seed were added after the
+  // original set, so they move to the front while everything keeps the order
+  // it had within its own group.
+  const all = [...meta, ...extras];
+  const isNew = (p: GalleryPhoto) => p.src.startsWith("/gallery-seed/");
+  return [...all.filter(isNew), ...all.filter((p) => !isNew(p))];
 }
 
 /** Appends freshly uploaded images, skipping any already listed. */
